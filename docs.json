@@ -107,6 +107,7 @@
               "arca-apps/automations",
               "arca-apps/mindmaps",
               "arca-apps/documents",
+              "arca-apps/chat",
               "arca-apps/task-templates",
               "arca-apps/ai-writing-assistant",
               "arca-apps/copy-task-as-prompt",
