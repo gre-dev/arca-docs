@@ -1,0 +1,65 @@
+---
+title: "Get task attachment access URL"
+api: "GET /api/v1/tasks/{taskId}/attachments/{attachmentId}/download"
+description: "Returns an access URL for a task attachment — a presigned download URL for files, or the external URL for link attachments."
+---
+
+<Info>
+  Requires the `tasks:read` scope. File download URLs expire after about 15 minutes.
+  Call this endpoint again to refresh a presigned URL.
+</Info>
+
+## Path parameters
+
+<ParamField path="taskId" type="string" required>
+  The numeric task ID.
+</ParamField>
+
+<ParamField path="attachmentId" type="string" required>
+  The numeric attachment ID from [Get task](/api-reference/tasks/get).
+</ParamField>
+
+## Response
+
+<ResponseField name="attachment_type" type="string" required>
+  One of `file`, `link`, `mindmap`, `document`, or `color`.
+</ResponseField>
+
+<ResponseField name="access_url" type="string | null">
+  For **file** attachments, a presigned download URL. For **link** attachments, the same value as `link_url`. Omitted when not applicable.
+</ResponseField>
+
+<ResponseField name="download_url" type="string">
+  Present for **file** attachments only. Same as `access_url`.
+</ResponseField>
+
+<ResponseField name="link_url" type="string">
+  Present for **link** attachments only.
+</ResponseField>
+
+<ResponseField name="expires_in_seconds" type="number">
+  Present for **file** attachments only. Seconds until the presigned URL expires (900).
+</ResponseField>
+
+<ResponseExample>
+```json 200 File attachment
+{
+  "attachment_type": "file",
+  "access_url": "https://storage.example.com/...",
+  "download_url": "https://storage.example.com/...",
+  "expires_in_seconds": 900
+}
+```
+```json 200 Link attachment
+{
+  "attachment_type": "link",
+  "access_url": "https://example.com/spec.pdf",
+  "link_url": "https://example.com/spec.pdf"
+}
+```
+```json 400
+{
+  "error": "This attachment has no downloadable file. Use get_task for link, document, mindmap, or color metadata."
+}
+```
+</ResponseExample>

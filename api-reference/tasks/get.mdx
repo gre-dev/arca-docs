@@ -110,16 +110,30 @@ description: "Returns a single task with full details including its status, assi
 </ResponseField>
 
 <ResponseField name="attachments" type="array" required>
-  Confirmed file attachments on the task. Empty array if none.
+  Confirmed attachments on the task (files, links, mindmaps, documents, colors). Empty array if none.
 
   <Expandable title="Attachment fields">
     <ResponseField name="id" type="number" required>Attachment identifier.</ResponseField>
-    <ResponseField name="file_name" type="string" required>Original file name.</ResponseField>
-    <ResponseField name="file_size" type="number" required>File size in bytes.</ResponseField>
-    <ResponseField name="mime_type" type="string" required>MIME type (e.g., `"image/png"`).</ResponseField>
+    <ResponseField name="attachment_type" type="string" required>
+      One of `file`, `link`, `mindmap`, `document`, or `color`.
+    </ResponseField>
+    <ResponseField name="file_name" type="string | null">Display name or original file name.</ResponseField>
+    <ResponseField name="file_size" type="number | null">File size in bytes for file attachments.</ResponseField>
+    <ResponseField name="mime_type" type="string | null">MIME type for file attachments (e.g., `"image/png"`).</ResponseField>
+    <ResponseField name="link_url" type="string | null">External URL when `attachment_type` is `link`.</ResponseField>
+    <ResponseField name="mindmap_id" type="number | null">Mindmap ID when `attachment_type` is `mindmap`.</ResponseField>
+    <ResponseField name="document_id" type="number | null">Document ID when `attachment_type` is `document`.</ResponseField>
+    <ResponseField name="color_name" type="string | null">Color label when `attachment_type` is `color`.</ResponseField>
+    <ResponseField name="color_value" type="string | null">Color value (e.g., hex) when `attachment_type` is `color`.</ResponseField>
+    <ResponseField name="access_url" type="string | null">
+      URL agents and integrations should open or fetch: presigned download URL for files (~15 min), or `link_url` for links. Not set for mindmap, document, or color types.
+    </ResponseField>
+    <ResponseField name="download_url" type="string | null">
+      Same as `access_url` for file attachments. Refresh via [Get task attachment access URL](/api-reference/tasks/attachment-download).
+    </ResponseField>
     <ResponseField name="created_at" type="string" required>UTC ISO-8601 upload timestamp.</ResponseField>
     <ResponseField name="uploader" type="object" required>
-      User who uploaded the file.
+      User who added the attachment.
 
       <Expandable title="Uploader fields">
         <ResponseField name="id" type="number" required>User ID.</ResponseField>
@@ -210,10 +224,26 @@ description: "Returns a single task with full details including its status, assi
   "attachments": [
     {
       "id": 4,
+      "attachment_type": "file",
       "file_name": "diagram.png",
       "file_size": 204800,
       "mime_type": "image/png",
+      "access_url": "https://storage.example.com/presigned-diagram.png",
+      "download_url": "https://storage.example.com/presigned-diagram.png",
       "created_at": "2026-03-11T09:00:00.000Z",
+      "uploader": {
+        "id": 1,
+        "name": "Alice",
+        "avatar_url": null
+      }
+    },
+    {
+      "id": 5,
+      "attachment_type": "link",
+      "file_name": "Spec PDF",
+      "link_url": "https://example.com/spec.pdf",
+      "access_url": "https://example.com/spec.pdf",
+      "created_at": "2026-03-11T10:00:00.000Z",
       "uploader": {
         "id": 1,
         "name": "Alice",

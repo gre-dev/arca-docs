@@ -189,6 +189,7 @@
             "pages": [
               "api-reference/tasks/list",
               "api-reference/tasks/get",
+              "api-reference/tasks/attachment-download",
               "api-reference/tasks/create",
               "api-reference/tasks/update",
               "api-reference/tasks/delete"
