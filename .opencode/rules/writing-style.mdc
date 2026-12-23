@@ -1,6 +1,6 @@
 ---
 description: "Documentation writing style"
-globs: **/*.mdx
+globs: "**/*.mdx"
 alwaysApply: false
 ---
 

@@ -1,6 +1,6 @@
 ---
 description: "Mintlify MDX and docs.json conventions"
-globs: **/*.mdx, docs.json
+globs: "**/*.mdx, docs.json"
 alwaysApply: false
 ---
 
