@@ -44,6 +44,16 @@ Or, you can use the HTTP server version if your AI assistant requires a URL endp
 https://mcp.getarca.app/mcp
 ```
 
+<Note>
+  **No API key?** AI assistants that support OAuth for remote MCP servers can
+  connect to the same URL using **OAuth** instead. The client discovers the
+  Arca authorization server automatically, opens a consent page in your
+  browser, and you approve access with your Arca account. No API key needs to
+  be created or pasted. Manage or revoke these connections later under
+  **Settings → API Keys → Connected apps**. API keys (stdio and HTTP header
+  auth) continue to work as before.
+</Note>
+
 ---
 
 ## Get your API key
@@ -266,6 +276,13 @@ Any tool that supports the Model Context Protocol can connect to Arca. Use which
 
 1. **URL**: `https://mcp.getarca.app/mcp`
 2. **Header**: `X-Arca-Api-Key: arca_your_api_key_here`
+
+Clients that support OAuth for remote MCP servers can instead connect to the
+same URL without a header. They use the server metadata published at
+`https://mcp.getarca.app/.well-known/oauth-protected-resource`, register
+automatically, and ask you to approve access on the Arca consent page. This
+flow is for third-party app access; API keys remain the recommended option for
+automation and scripts.
 
 Refer to your AI assistant's documentation for specific MCP configuration instructions.
 
