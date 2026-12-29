@@ -1,0 +1,310 @@
+/* Give every sidebar item the same radius, including hover and active states. */
+[data-layout-item="sidebar-item"] {
+  border-radius: 6px;
+}
+
+/* Dim unselected sidebar links to distinguish them from the active page. */
+[data-layout-item="sidebar-item"]:not([aria-current="page"]) {
+  color: color-mix(in oklab, var(--text-main-base) 60%, transparent);
+}
+
+[data-layout-item="sidebar-item"]:not([aria-current="page"]):hover {
+  color: var(--text-main-base);
+}
+
+/* Highlight the active page so it is clearly distinguishable.
+   Mintlify forces `background-color: transparent !important` on the active
+   link, so paint the highlight with a background image instead. */
+[data-layout-item="sidebar-item"][aria-current="page"] {
+  background-image: linear-gradient(
+    color-mix(in oklab, var(--text-main-strong) 14%, transparent),
+    color-mix(in oklab, var(--text-main-strong) 14%, transparent)
+  );
+  border-radius: 6px;
+}
+
+html.dark [data-layout-item="sidebar-item"][aria-current="page"] {
+  background-image: linear-gradient(#131314, #131314);
+}
+
+/* Match top navigation tabs to the sidebar highlight.
+   Mintlify forces background-color on these links, so paint the highlight
+   with a background image instead. */
+[data-layout-item="tabs-item"]:hover:not([data-active]) {
+  background-image: linear-gradient(
+    var(--surface-hover-base),
+    var(--surface-hover-base)
+  );
+}
+
+[data-layout-item="tabs-item"][data-active] {
+  background-image: linear-gradient(
+    color-mix(in oklab, var(--text-main-strong) 14%, transparent),
+    color-mix(in oklab, var(--text-main-strong) 14%, transparent)
+  );
+}
+
+html.dark [data-layout-item="tabs-item"][data-active] {
+  background-image: linear-gradient(#131314, #131314);
+}
+
+/* Match the selected sidebar item's radius on images, video, search, and buttons. */
+article img,
+article [data-component-item="frame"],
+article video,
+button,
+[role="button"],
+[data-component-item="button"],
+[data-layout-item="search-entry"] {
+  border-radius: 6px;
+}
+
+/* Keep the video wrapper concentric with the video's 6px radius. */
+[data-component-item="video"] {
+  --video-radius: 6px;
+  border-radius: 6px;
+}
+
+/* Round numbered step markers to match the rest of the UI. */
+[data-component-item="steps-marker-symbol"] {
+  border-radius: 6px;
+}
+
+/* Match inline code radius to the rest of the UI. */
+article > code,
+article :not(pre) > code {
+  border-radius: 6px;
+}
+
+/* Match API method and inline badge radius to the rest of the UI. */
+[data-component-item="badge"] {
+  border-radius: 6px;
+}
+
+/* Round text fields, including inputs inside the API playground modal. */
+input,
+textarea,
+select {
+  border-radius: 6px;
+}
+
+label:has(> input, > textarea, > select) {
+  border-radius: 6px;
+}
+
+/* Round API endpoint blocks to match the rest of the UI. */
+[data-component-item="api-endpoint"] {
+  border-radius: 6px;
+}
+
+/* Round dialogs, including the API playground modal, and their border rings. */
+[data-component-item="dialog-popup"] {
+  --corner-box-8: 6px;
+  border-radius: 6px;
+}
+
+[data-component-item="dialog-popup"]::before,
+[data-component-item="dialog-popup"]::after {
+  border-radius: 6px;
+}
+
+/* Round the API playground endpoint bar. */
+[data-component-item="api-playground-endpoint"] {
+  --corner-6: 6px;
+  border-radius: 6px;
+}
+
+/* Match code block radius to the rest of the UI. */
+[data-component-item="code-block"] {
+  --corner-box-8-inset: 6px;
+  border-radius: 6px;
+}
+
+/* Round the code block language selector button and its overlay shadow ring. */
+[data-component-item="code-block-language-select"] {
+  border-radius: 6px;
+}
+
+[data-component-item="code-block-language-select"]::after {
+  border-radius: 6px;
+}
+
+/* Round collapsible accordion containers to match the rest of the UI. */
+[data-component-item="accordion"] {
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* Keep segmented button groups as a single rounded control. */
+[data-component-item="button-group"] {
+  --corner-6: 6px;
+}
+
+[data-component-item="button-group"] > button {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+[data-component-item="button-group"] > button:first-child {
+  border-start-start-radius: 6px;
+  border-end-start-radius: 6px;
+}
+
+[data-component-item="button-group"] > button:last-child {
+  border-start-end-radius: 6px;
+  border-end-end-radius: 6px;
+}
+
+/* Match card radius and background to the selected sidebar item. */
+[data-component-item="card"] {
+  --corner-box-8: 6px;
+  border-radius: 6px;
+  background-color: color-mix(in oklab, var(--text-main-strong) 14%, transparent);
+}
+
+html.dark [data-component-item="card"] {
+  background-color: #131314;
+}
+
+/* Match callout backgrounds and radius to the selected sidebar item. */
+[data-component-item="alert"] {
+  background-color: color-mix(in oklab, var(--text-main-strong) 14%, transparent);
+  border-radius: 6px;
+}
+
+[data-component-item="alert"]::after {
+  border-radius: 6px;
+  border: none;
+}
+
+html.dark [data-component-item="alert"] {
+  background-color: #131314;
+}
+
+/* Use the normal body text color inside alerts; keep title and icon accents. */
+[data-component-item="alert"] [data-component-item="alert-description"] {
+  color: var(--text-main-base);
+}
+
+[data-component-item="alert"] [data-component-item="alert-description"] :is(a, strong, code) {
+  color: var(--text-main-strong);
+}
+
+[data-component-item="alert"] [data-component-item="alert-description"] [data-component-item="list-item"] {
+  color: var(--text-main-base);
+}
+
+[data-component-item="alert"] [data-component-item="alert-description"] [data-component-item="list-item"]::before {
+  color: var(--text-main-base);
+  background-color: var(--text-main-base);
+}
+
+[data-component-item="card"]::after {
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+/* Match dropdown menus to the selected sidebar item background and radius. */
+[data-component-item="code-block-language-select-popup"],
+[data-component-item="combobox-popup"] {
+  --corner-box-6: 6px;
+  border-radius: 6px;
+  background-color: #131314;
+}
+
+[data-component-item="code-block-language-select-popup"] [data-component-item="select-item"] {
+  border-radius: 6px;
+}
+
+/* Match dropdown menus to the selected sidebar item background and radius. */
+[data-component-item="menu-popup"][role="menu"] {
+  background-color: color-mix(in oklab, var(--text-main-strong) 14%, transparent);
+  border-radius: 6px;
+}
+
+html.dark [data-component-item="menu-popup"][role="menu"] {
+  background-color: #131314;
+}
+
+/* Align the Mintlify footer with the middle content column so it scrolls with the page
+   and lines up with `main[data-layout-item="content"]` at the bottom. */
+#root > div.border-t.border-stroke-main-base {
+  border-top: 0;
+}
+
+/* The footer sits outside the layout grid, so it does not inherit the
+   layout's `--sidebar-width` / `--rail-width` custom properties. Mirror the
+   layout's rail width on the footer container so its columns always match
+   `main` (16rem on docs pages, 26rem on API pages with the playground). */
+#root:has(.\[--rail-width\:26rem\]) > div.border-t.border-stroke-main-base > div {
+  --rail-width: 26rem;
+}
+
+#root:has(.\[--rail-width\:16rem\]) > div.border-t.border-stroke-main-base > div {
+  --rail-width: 16rem;
+}
+
+#root > div.border-t.border-stroke-main-base > div {
+  display: grid;
+  grid-template-columns: var(--sidebar-width, 18rem) minmax(0, 1fr) var(--rail-width, 16rem);
+  padding: 0;
+}
+
+@media not all and (width >= 82.75rem) {
+  #root > div.border-t.border-stroke-main-base > div {
+    grid-template-columns: var(--sidebar-width, 18rem) minmax(0, 1fr);
+  }
+}
+
+@media not all and (width >= 63.875rem) {
+  #root > div.border-t.border-stroke-main-base > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+#root > div.border-t.border-stroke-main-base footer[data-layout-item="footer"] {
+  grid-column: 2;
+  border-top: 1px solid #282829;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  padding-inline: 2rem;
+}
+
+@media not all and (width >= 63.875rem) {
+  #root > div.border-t.border-stroke-main-base footer[data-layout-item="footer"] {
+    grid-column: 1;
+  }
+}
+
+/* Pull the footer up into an extra grid row at the bottom of the layout so the
+   sticky sidebar and right rail keep their full height at the end of the page. */
+[data-layout-item="layout"] {
+  grid-template-rows: auto auto 1fr var(--arca-footer-space, 0px);
+}
+
+[data-layout-item="layout"] > [data-layout-item="sidebar"],
+[data-layout-item="layout"] > [data-layout-item="right-rail"] {
+  grid-row: 1 / span 4;
+}
+
+[data-layout-item="layout"]::before,
+[data-layout-item="layout"]::after {
+  grid-row: 1 / span 4;
+  height: auto;
+}
+
+#root > div.border-t.border-stroke-main-base {
+  margin-top: calc(-1 * var(--arca-footer-space, 0px));
+}
+
+#root {
+  --arca-footer-space: 61px;
+}
+
+@media (width >= 82.75rem) {
+  [data-layout-item="right-rail"] {
+    height: calc(100dvh - var(--header-height));
+  }
+}

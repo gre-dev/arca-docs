@@ -36,11 +36,11 @@ Returns an array of custom field objects ordered by `position` ascending.
   Type-specific configuration object. `null` for types with no configuration.
 
   <Expandable title="Config by type">
-    **`rating`** — `{ "iconName": "star-filled", "color": "yellow" }`
+    **`rating`**: `{ "iconName": "star-filled", "color": "yellow" }`
 
-    **`dropdown`** — `{ "options": ["Option A", "Option B"] }`
+    **`dropdown`**: `{ "options": ["Option A", "Option B"] }`
 
-    **`money`** — `{ "currency": "USD", "decimals": 2 }`
+    **`money`**: `{ "currency": "USD", "decimals": 2 }`
 
     All other types return `null`.
   </Expandable>
@@ -62,9 +62,9 @@ Returns an array of custom field objects ordered by `position` ascending.
   Explicit list-level overrides when `is_scope_restricted` is `true`. Each entry has `list_id` (number) and `access` (`granted` or `denied`). A `denied` entry hides the field on that list even if its folder is granted.
 
   <Expandable title="Override object">
-    **`list_id`** — numeric list ID
+    **`list_id`**: numeric list ID
 
-    **`access`** — `granted` makes the field available on that list; `denied` hides it
+    **`access`**: `granted` makes the field available on that list; `denied` hides it
   </Expandable>
 </ResponseField>
 

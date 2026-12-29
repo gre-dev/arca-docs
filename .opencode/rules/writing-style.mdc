@@ -7,7 +7,8 @@ alwaysApply: false
 # Writing Style
 
 - Use active voice and second person ("you")
-- Keep sentences concise — one idea per sentence
+- Keep sentences concise; one idea per sentence
 - Use sentence case for headings
 - Do NOT use hyphens in paragraphs (use commas instead)
+- Do NOT use em dashes; use commas, semicolons, or colons instead
 - Use semicolons for list items in prose

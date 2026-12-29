@@ -1,13 +1,24 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "maple",
+  "theme": "sequoia",
+  "version": 2,
+  "appearance": {
+    "default": "dark",
+    "strict": true
+  },
   "name": "Arca Documentation",
   "colors": {
-    "primary": "#3A72F2",
-    "light": "#3A72F2",
-    "dark": "#3A72F2"
+    "primary": "#FFFFFF",
+    "light": "#FFFFFF",
+    "dark": "#000000"
   },
-  "favicon": "/favicon.svg",
+  "background": {
+    "color": {
+      "light": "#FFFFFF",
+      "dark": "#09090A"
+    }
+  },
+  "favicon": "/favicon.ico",
   "navigation": {
     "tabs": [
       {
