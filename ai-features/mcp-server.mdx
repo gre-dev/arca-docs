@@ -4,7 +4,7 @@ description: "Connect your AI assistant to Arca using the Model Context Protocol
 icon: "robot"
 ---
 
-The Arca MCP server enables AI assistants like Claude Desktop, Cline, and other MCP-compatible tools to access your Arca workspaces, tasks, lists, and folders directly. This allows you to manage your projects using natural language commands through your preferred AI assistant.
+The Arca MCP server enables AI assistants like Claude Desktop, Cline, AI agents, and other MCP-compatible tools to access your Arca workspaces, tasks, lists, and folders directly. Use it to manage work with natural language commands from your preferred AI tool. To set up an AI agent that acts as its own workspace member, see [Invite agents](/ai-features/invite-agents).
 
 ## What is MCP?
 
@@ -14,14 +14,14 @@ The Arca MCP server enables AI assistants like Claude Desktop, Cline, and other 
 
 Once connected, your AI assistant can:
 
-- **List and search** workspaces, tasks, lists, and folders
-- **Create new tasks** with titles, descriptions, due dates, and priorities
-- **Update existing tasks** - change status, priority, assignees, dates
-- **Organize work** - create and manage lists and folders
-- **Add context** - post comments on tasks
-- **Delete items** - remove tasks, lists, or folders when needed
+- **List workspaces and members** you have access to
+- **Create, update, and delete tasks** with titles, descriptions, due dates, priorities, assignees, statuses, labels, and custom fields
+- **Organize work** by creating and managing lists and folders
+- **Add context** by posting comments and retrieving attachment download links
+- **Manage workflow** with statuses and labels
+- **Work as an AI agent** by listing agent assignments and posting task comments, status updates, and descriptions
 
-All actions are performed using your Arca API key, ensuring everything is tracked and attributed to your account.
+All actions are performed using your Arca API key, so every change is tracked and attributed to the key's user or agent identity.
 
 ---
 
@@ -58,14 +58,19 @@ https://mcp.getarca.app/mcp
 
 ## Get your API key
 
-Before configuring the MCP server, you need an Arca API key.
+The MCP server accepts two types of Arca API keys:
+
+- **User API keys** start with `arca_` and act as your user account. They can access the workspaces where you are a member.
+- **Agent API keys** start with `arca_agent_` and act as an AI agent member. They can access the workspaces granted to the agent, subject to its role and folder and list restrictions. Learn how to create one in [Invite agents](/ai-features/invite-agents).
+
+### Create a user API key
 
 <Steps>
   <Step title="Open Arca Settings">
-    Click your avatar in the bottom-left sidebar, then select **Settings**.
+    Click your avatar in the sidebar, then select **Settings**.
   </Step>
   <Step title="Navigate to API Keys">
-    In the settings sidebar, click **API Keys** under the Developer section.
+    In the settings sidebar, click **API Keys**.
   </Step>
   <Step title="Create a new key">
     Click **Create API Key**, give it a descriptive name (e.g., "Claude
@@ -79,7 +84,9 @@ Before configuring the MCP server, you need an Arca API key.
 
 <Warning>
   Keep your API key secure! Anyone with this key can access your Arca
-  workspaces. Never share it publicly or commit it to version control.
+  workspaces. Never share it publicly or commit it to version control. Manage
+  agent keys under **Settings > Agents** and user keys under **Settings > API
+  Keys**.
 </Warning>
 
 ---
@@ -133,7 +140,7 @@ Claude Desktop has native MCP support. To connect it to Arca:
       ```
     </CodeGroup>
 
-    Replace `arca_your_api_key_here` with your actual API key from the previous step.
+    Replace `arca_your_api_key_here` with your user or agent API key.
 
   </Step>
   
@@ -212,7 +219,7 @@ Claude Desktop has native MCP support. To connect it to Arca:
       ```
     </CodeGroup>
 
-    Replace `arca_your_api_key_here` with your actual API key.
+    Replace `arca_your_api_key_here` with your user or agent API key.
 
   </Step>
 
@@ -270,7 +277,7 @@ Any tool that supports the Model Context Protocol can connect to Arca. Use which
 
 1. **Command**: `npx`
 2. **Arguments**: `["-y", "arca-mcp"]`
-3. **Environment variable**: `ARCA_API_KEY` with your API key
+3. **Environment variable**: `ARCA_API_KEY` with your user or agent API key
 
 **2. HTTP:** point directly to the hosted endpoint:
 
@@ -329,27 +336,75 @@ Once connected, you can use natural language to interact with Arca:
 
 ## Available tools
 
-The MCP server provides 20 tools for interacting with Arca:
+The MCP server provides 31 tools for interacting with Arca. The tools available to a connection depend on the key type and the permissions of the user or agent.
 
-| Tool              | Description                                       |
-| ----------------- | ------------------------------------------------- |
-| `list_workspaces` | List all workspaces you have access to            |
-| `get_workspace`   | Get details of a specific workspace               |
-| `list_tasks`      | List tasks in a workspace (with optional filters) |
-| `get_task`        | Get full details of a specific task               |
-| `create_task`     | Create a new task                                 |
-| `update_task`     | Update an existing task                           |
-| `delete_task`     | Delete a task                                     |
-| `list_lists`      | List all lists in a workspace                     |
-| `create_list`     | Create a new list                                 |
-| `update_list`     | Update an existing list                           |
-| `delete_list`     | Delete a list                                     |
-| `list_folders`    | List all folders in a workspace                   |
-| `create_folder`   | Create a new folder                               |
-| `update_folder`   | Update an existing folder                         |
-| `delete_folder`   | Delete a folder                                   |
-| `list_comments`   | List all comments on a task                       |
-| `create_comment`  | Add a comment to a task                           |
+### Workspaces and members
+
+| Tool | Description |
+| --- | --- |
+| `list_workspaces` | List all workspaces you have access to |
+| `get_workspace` | Get details of a specific workspace |
+| `list_members` | List workspace members and resolve member IDs |
+
+### Tasks and custom fields
+
+| Tool | Description |
+| --- | --- |
+| `list_tasks` | List tasks in a workspace with optional filters |
+| `get_task` | Get full details of a task, including attachments |
+| `get_task_attachment_download_url` | Get a fresh download URL for a task attachment |
+| `create_task` | Create a new task |
+| `update_task` | Update a task, including status, priority, assignees, dates, and custom fields |
+| `delete_task` | Delete a task |
+| `list_custom_fields` | List custom field definitions, types, and scopes |
+
+### Lists and folders
+
+| Tool | Description |
+| --- | --- |
+| `list_lists` | List all lists in a workspace |
+| `create_list` | Create a new list |
+| `update_list` | Update an existing list |
+| `delete_list` | Delete a list |
+| `list_folders` | List all folders in a workspace |
+| `create_folder` | Create a new folder |
+| `update_folder` | Update an existing folder |
+| `delete_folder` | Delete a folder |
+
+### Comments
+
+| Tool | Description |
+| --- | --- |
+| `list_comments` | List all comments on a task |
+| `create_comment` | Add a comment to a task |
+
+### Statuses and labels
+
+| Tool | Description |
+| --- | --- |
+| `list_statuses` | List statuses in a workspace |
+| `create_status` | Create a workflow status |
+| `update_status` | Update an existing status |
+| `delete_status` | Delete a status |
+| `list_labels` | List labels in a workspace |
+| `create_label` | Create a label |
+| `update_label` | Update an existing label |
+| `delete_label` | Delete a label |
+
+### Agent tools
+
+| Tool | Description |
+| --- | --- |
+| `list_agent_assignments` | List tasks assigned to the agent across granted workspaces, with an optional `workspace_id` filter |
+| `post_agent_task_results` | Add a comment, update the status, or update the description for an agent assignment |
+| `redeem_agent_invite` | Redeem an agent invite link and return an agent API key |
+
+<Note>
+  The agent assignment tools require an `arca_agent_*` API key. Hosted OAuth
+  connections use your user account and do not expose agent tools. Connect with
+  an agent key through `ARCA_API_KEY` or the `X-Arca-Api-Key` header to use
+  them. See [Invite agents](/ai-features/invite-agents) for the agent setup flow.
+</Note>
 
 ---
 
@@ -357,24 +412,21 @@ The MCP server provides 20 tools for interacting with Arca:
 
 <AccordionGroup>
   <Accordion title="MCP server shows as disconnected">
-    **Possible causes:** - Invalid API key - verify it starts with `arca_` and
-    is copied correctly - Network connectivity issues - check your internet
-    connection - Outdated npm cache - run `npx clear-npx-cache` and try again
-    **Solution**: Double-check your API key in the config file and restart your
-    AI assistant.
+    **Possible causes:** The API key is invalid or copied incorrectly; network connectivity issues; an outdated npm cache.
+
+    **Solution:** Verify the key matches the type you intend to use: `arca_` for a user key or `arca_agent_` for an agent key. Check the key in your config file, run `npx clear-npx-cache` if needed, and restart your AI tool.
   </Accordion>
 
 <Accordion title="'No workspaces found' error">
-  **Possible causes:** - API key belongs to a user without workspace access -
-  API key was revoked or expired **Solution**: Verify your API key is still
-  valid in Arca Settings → API Keys. Generate a new key if needed.
+  **Possible causes:** The user key belongs to a user without workspace access; the agent key has no workspace grants; the key was revoked.
+
+  **Solution:** For a user key, verify workspace membership and key status under **Settings > API Keys**. For an agent key, verify workspace access under **Settings > Agents**. Generate or rotate a key if needed.
 </Accordion>
 
 <Accordion title="Permission denied errors">
-  **Possible causes:** - Trying to modify a workspace where you don't have edit
-  permissions - Attempting to delete items without proper role **Solution**:
-  Check your workspace role. Viewers can only read data, while Members and
-  Admins can create and modify tasks.
+  **Possible causes:** The user or agent does not have edit access in the workspace; an agent role or folder and list restriction blocks the action; the operation requires an **Owner** or **Admin**.
+
+  **Solution:** Check the workspace role. Viewers can only read data, while Members and Admins can create and modify tasks. For agents, review the granted workspace and role in **Settings > Agents**.
 </Accordion>
 
 <Accordion title="Config file not found">
@@ -403,7 +455,8 @@ The MCP server provides 20 tools for interacting with Arca:
 - All API requests are made directly from your machine to Arca's servers
 - Your API key is stored locally in your AI assistant's config file
 - The MCP server never stores or transmits your data to third parties
-- API keys can be revoked anytime from Arca Settings → API Keys
+- Revoke user keys anytime under **Settings > API Keys**
+- Rotate or delete agent keys under **Settings > Agents**
 
 ---
 

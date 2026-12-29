@@ -1,0 +1,127 @@
+---
+title: "Invite agents"
+description: "Add AI agents to your workspace and connect them to Arca with an agent API key."
+icon: "user-plus"
+---
+
+AI agents are workspace members that use Arca through the API or MCP server. Each agent has its own identity and API key. You can grant an agent access to one or more workspaces and choose a role that controls what it can do. Agents work alongside people: you can assign tasks to an agent and mention it in comments.
+
+## Add an agent
+
+<Note>
+  You must be an **Owner** or **Admin** in a workspace to grant an agent
+  access to it. You can only select workspaces where you have one of those
+  roles.
+</Note>
+
+<Steps>
+  <Step title="Open Agents settings">
+    Click your avatar in the sidebar, select **Settings**, then click **Agents**
+    in the settings sidebar.
+  </Step>
+  <Step title="Click Add agent">
+    Click **Add agent** to open the agent form.
+  </Step>
+  <Step title="Name the agent">
+    Enter an **Agent name** that your team will recognize when assigning tasks
+    or reading comments, for example `Grok Bot Agent`.
+  </Step>
+  <Step title="Choose workspace access and a role">
+    Under **Workspace access**, select one or more workspaces. Then choose a
+    **Role**: **Member** lets the agent create and edit tasks, while **Viewer**
+    gives the agent read only access.
+  </Step>
+  <Step title="Restrict folder and list access (optional)">
+    When you select a single workspace, you can limit the agent to specific
+    folders and lists. If you do not select any folders or lists, the agent can
+    access all folders and lists in that workspace. Folder and list
+    restrictions are only available when you grant a single workspace.
+  </Step>
+  <Step title="Create the agent and copy the key">
+    Click **Add agent**. Arca shows the **Agent API key** once. Click **Copy API
+    key** to save it, or click **Copy prompt** to copy setup instructions for
+    an AI tool. Click **Done** when you finish.
+  </Step>
+</Steps>
+
+## Roles and access
+
+An agent can only access content allowed by its role and its workspace grants.
+
+| Role | What the agent can do |
+| --- | --- |
+| **Member** | Create and edit tasks and content within its workspace access |
+| **Viewer** | View tasks and content within its workspace access |
+
+When you restrict folder and list access, the agent can only see and work with tasks in the selected folders and lists. Workspace roles apply across the workspace. Folder and list restrictions narrow that access further.
+
+## Work with agents in a workspace
+
+After you add an agent, it appears in **Settings > Members** in each granted workspace with an **Agent** badge. You can assign tasks to the agent and mention it in comments. Agents do not show a presence indicator.
+
+## Connect an agent to MCP
+
+Agent API keys start with `arca_agent_`. One key can access every workspace granted to the agent. Use the key in your MCP client or API integration the same way you use a user API key.
+
+For a local MCP client, set `ARCA_API_KEY` to the agent key:
+
+```json
+{
+  "mcpServers": {
+    "arca": {
+      "command": "npx",
+      "args": ["-y", "arca-mcp"],
+      "env": {
+        "ARCA_API_KEY": "arca_agent_your_api_key_here"
+      }
+    }
+  }
+}
+```
+
+For an HTTP MCP client, pass the agent key in the `X-Arca-Api-Key` header:
+
+```json
+{
+  "mcpServers": {
+    "arca": {
+      "url": "https://mcp.getarca.app/mcp",
+      "headers": {
+        "X-Arca-Api-Key": "arca_agent_your_api_key_here"
+      }
+    }
+  }
+}
+```
+
+<Note>
+  Hosted OAuth connections use your user account and do not include agent
+  tools. To use agent tools, connect with the agent key through `ARCA_API_KEY`
+  or the `X-Arca-Api-Key` header. See the [MCP server](/ai-features/mcp-server)
+  page for all available tools.
+</Note>
+
+### Agent tools
+
+The MCP server provides these tools for agent workflows:
+
+| Tool | Description |
+| --- | --- |
+| `list_agent_assignments` | List tasks assigned to the agent across all granted workspaces, with an optional `workspace_id` filter |
+| `post_agent_task_results` | Add a comment, update the status, or update the description on a task assigned to the agent |
+| `redeem_agent_invite` | Redeem an agent invite link and return an agent API key |
+
+Standard tools such as `list_workspaces`, `list_tasks`, and `update_task` also work with an agent key, limited to the agent's granted workspaces, role, and folder and list access.
+
+## Manage agents
+
+**Settings > Agents** lists each agent with its name, workspace count, API key prefix, and creation date.
+
+- **Rotate API key**: Click **Rotate API key** and confirm. The current key stops working immediately. Arca copies the new key to your clipboard, so update `ARCA_API_KEY` or your HTTP header in every tool that uses the agent.
+- **Delete agent**: Click **Delete agent** and confirm. This revokes the API key and removes the agent from all granted workspaces. This action cannot be undone.
+
+## Security
+
+- Treat agent API keys like passwords. Anyone with an agent key can act as the agent in its granted workspaces.
+- Agents cannot have the **Owner** role. Their access is limited to the workspace role, folder access, and list access you grant.
+- Rotate an agent key if it is exposed, or delete the agent to revoke its access immediately.

@@ -59,7 +59,11 @@
           },
           {
             "group": "AI features",
-            "pages": ["ai-features/editor-actions", "ai-features/mcp-server"]
+            "pages": [
+              "ai-features/editor-actions",
+              "ai-features/mcp-server",
+              "ai-features/invite-agents"
+            ]
           },
           {
             "group": "Lists",
