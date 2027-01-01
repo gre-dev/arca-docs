@@ -68,6 +68,14 @@ All fields are optional. Send only the fields you want to update.
   ```
 </ParamField>
 
+<ParamField body="parent_task_id" type="string | null">
+  Numeric ID of the parent task. Pass a parent task ID to make this task a
+  subtask of an existing task in the same workspace. The parent task must exist
+  in the same workspace and must not itself be a subtask. Pass `null` to detach
+  the task from its parent. Omit this field to leave the parent unchanged. The
+  task cannot be its own parent.
+</ParamField>
+
 ## Response
 
 Returns the full updated task including its current assignees.
@@ -80,6 +88,9 @@ Returns the full updated task including its current assignees.
 </ResponseField>
 <ResponseField name="list_id" type="number | null">
   List this task belongs to.
+</ResponseField>
+<ResponseField name="parent_task_id" type="number | null">
+  ID of the parent task. `null` if the task is not a subtask.
 </ResponseField>
 <ResponseField name="title" type="string" required>
   Task title.
@@ -161,6 +172,7 @@ Returns the full updated task including its current assignees.
   "id": 110,
   "workspace_id": 3,
   "list_id": 20,
+  "parent_task_id": 100,
   "title": "Write unit tests",
   "description": "<p>Cover all service layer methods.</p>",
   "priority": "urgent",

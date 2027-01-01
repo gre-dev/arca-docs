@@ -62,6 +62,13 @@ description: "Creates a new task in a workspace."
   ```
 </ParamField>
 
+<ParamField body="parent_task_id" type="string | null">
+  Optional numeric ID of the parent task. Set this field to create the task as a
+  subtask of an existing task in the same workspace. The parent task must exist
+  in the same workspace and must not itself be a subtask. Omit this field or
+  pass `null` to create a task without a parent.
+</ParamField>
+
 ## Response
 
 Returns the created task. The `identifier` is a workspace-scoped sequential number auto-incremented from the last task in the workspace.
@@ -76,6 +83,10 @@ Returns the created task. The `identifier` is a workspace-scoped sequential numb
 
 <ResponseField name="list_id" type="number" required>
   List this task belongs to.
+</ResponseField>
+
+<ResponseField name="parent_task_id" type="number | null">
+  ID of the parent task. `null` if the task is not a subtask.
 </ResponseField>
 
 <ResponseField name="title" type="string" required>
@@ -160,6 +171,7 @@ Returns the created task. The `identifier` is a workspace-scoped sequential numb
   "id": 110,
   "workspace_id": 3,
   "list_id": 20,
+  "parent_task_id": 100,
   "title": "Write unit tests",
   "description": "<p>Cover all service layer methods.</p>",
   "priority": "high",

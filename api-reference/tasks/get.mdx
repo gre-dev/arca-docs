@@ -18,6 +18,10 @@ description: "Returns a single task with full details including its status, assi
 
 ## Response
 
+<Note>
+  The `subtasks` array lists the child tasks of this task. The `parent_task_id` field identifies the parent when this task is itself a subtask.
+</Note>
+
 <ResponseField name="id" type="number" required>
   Task identifier.
 </ResponseField>
@@ -28,6 +32,10 @@ description: "Returns a single task with full details including its status, assi
 
 <ResponseField name="list_id" type="number | null">
   List this task belongs to. `null` if not in a list.
+</ResponseField>
+
+<ResponseField name="parent_task_id" type="number | null">
+  ID of the parent task when this task is a subtask. `null` if the task is not a subtask.
 </ResponseField>
 
 <ResponseField name="title" type="string" required>
@@ -176,6 +184,7 @@ description: "Returns a single task with full details including its status, assi
   "id": 101,
   "workspace_id": 3,
   "list_id": 20,
+  "parent_task_id": null,
   "title": "Set up CI pipeline",
   "description": "<p>Use GitHub Actions for the build pipeline.</p>",
   "priority": "high",
